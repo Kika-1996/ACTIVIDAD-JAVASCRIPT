@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucles</title>
+</head>
+
+<body>
+    <a href="./contrasena.html">Te llevo al ejercicio de la contraseña</a>
+
+    <h1>Bucles</h1>
+    <h2>Numeros del 1 al 15</h2>
+    <div id="respuesta"></div>
+
+    <h2>Numeros del 7 al -15</h2>
+    <div id="respuesta"></div>
+
+
+
+    <h2>Arreglo o Array</h2>
+    <div id="arreglo"></div>
+
+
+
+    <script>
+
+        let respuesta = "";
+        
+        for(let i = 7; i >= -15; i--){
+            respuesta += i + ", ";
+        }
+
+        document.getElementById("respuesta").innerHTML = respuesta;
+
+
+
+        //-----------------------------------------------------------------
+        //Arreglo o Array
+        let numeros = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+        //             0  1  2  3  4   5  6
+        
+        // 
+
+
+        let letras = ["a", "b", "c", "d", "f"];
+        
+        
+        let alfanumerico = [...letras, ...numeros]; 
+        
+        var letra = alfanumerico[4];
+
+        console.log(letra);
+
+        alfanumerico.unshift(16);
+        alfanumerico.push("g");
+
+        let elemento_eliminado = alfanumerico.splice(2,1);
+        var elemento_eliminado1 = alfanumerico.pop();
+        var elemento_eliminado2 = alfanumerico.shift();
+
+
+
+        console.log(elemento_eliminado);
+
+        console.log("Alfanumerico", alfanumerico );
+
+        alert(alfanumerico);
+        document.getElementById("arreglo").innerHTML = alfanumerico;
+
+
+
+
+
+        //-------------------------------------------------------------
+        let dicionario = {
+            "Nombre" : "camilo",
+            "Edad" : 12,
+            "Hijos" : {
+                "felipe" : 12,
+                "andrea": 11,
+                "sebastian": 10
+            },
+            "Carros" : [
+                "mustang",
+                "chevrolet",
+                "masda"
+            ]
+        }
+
+
+
+
+
+
+
+          //alert(numeros[2])
+        //alert(numeros2)
+
+
+        //console.log(numeros.length);
+
+    </script>
+
+</body>
+
+</html>

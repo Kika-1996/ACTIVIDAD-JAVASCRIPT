@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>arrays</title>
+  </head>
+
+  <body>
+    <h1>ARRAYS</h1>
+    <h2>Gestión de Cola de Atención</h2>
+    <div id="resultado"></div>
+    <h2>Extracción y Reemplazo</h2>
+    <div id="resultado2"></div>
+    <div id="resultado3"></div>
+    <h2>Invertir un Arreglo</h2>
+    <div id="resultado4"></div>
+    <h2>Verificación de Edad</h2>
+    <div id="resultado5"></div>
+    <h2>Verificación de Edad</h2>
+    <div id="resultado6"></div>
+    <h2>Normalización de Correos</h2>
+    <div id="resultado7"></div>
+    <h2>Filtrado de Productos</h2>
+    <div id="resultado8"></div>
+    <h2>Búsqueda de Productos</h2>
+    <div id="resultado9"></div>
+    <h2>Carrito de Compras</h2>
+    <div id="resultado10"></div>
+    <h2>Encadenamiento de Métodos</h2>
+    <div id="resultado11"></div>
+    <h2>Conteo de Frecuencia</h2>
+    <div id="resultado12"></div>
+    <h2>Agrupación de Movimientos</h2>
+    <div id="resultado13"></div>
+    <h2>Aplanamiento y Etiquetas Únicas</h2>
+    <div id="resultado14"></div>
+    <h2>Operaciones sobre Matrices</h2>
+    <div id="resultado15"></div>
+    <h2>Ordenamiento Multicriterio</h2>
+    <div id="resultado16"></div>
+
+    
+    <script>
+        // EJERCICIO 1: Gestión de Cola de Atención
+      const fila = ["Carlos", "Maria", "Andres", "Lucia"];
+      fila.push("sofia");
+
+      console.log(fila);
+        document.getElementById("resultado").innerHTML = fila;
+
+        // EJERCICIO 2: Extracción y Reemplazo
+      const dias = [
+        "Lunes",
+        "Martes",
+        "Miércoles",
+        "Jueves",
+        "Viernes",
+        "Sábado",
+        "Domingo",
+      ];
+      const diaslaborados = dias.slice(0, 5);
+      console.log(diaslaborados);
+      document.getElementById("resultado2").innerHTML = diaslaborados;
+
+      const diasfindesemana = dias.slice(5, 7);
+      console.log(diasfindesemana);
+      document.getElementById("resultado3").innerHTML = diasfindesemana;
+
+      console.log(dias);
+
+
+    
+// EJERCICIO 3: Invertir un Arreglo
+const letras = ["A", "B", "C", "D", "E"];
+
+const letrasInvertidas = [];
+
+for (let i = letras.length - 1; i >= 0; i--) {
+
+
+    letrasInvertidas.push(letras[i]);
+}
+
+console.log("Arreglo original:", letras);
+console.log("Arreglo invertido:", letrasInvertidas);
+document.getElementById("resultado4").innerHTML = "Arreglo original: " + letras + "<br>Arreglo invertido: " + letrasInvertidas;
+
+
+    // EJERCICIO 4: Promedio y Filtrado de Notas
+const notas = [3.5, 4.2, 2.8, 4.8, 3.9, 3.0, 4.5, 2.5];
+
+
+const suma = notas.reduce((acumulador, nota) => acumulador + nota, 0);
+
+
+const promedio = suma / notas.length;
+
+
+const notasSuperiores = notas.filter(nota => nota > promedio);
+
+
+console.log("Promedio general:", promedio);
+console.log("Notas superiores al promedio:", notasSuperiores);
+console.log("Cantidad de estudiantes:", notasSuperiores.length);
+document.getElementById("resultado5").innerHTML = "Promedio general: " + promedio + "<br>Notas superiores al promedio: " + notasSuperiores + "<br>Cantidad de estudiantes: " + notasSuperiores.length;
+
+
+// EJERCICIO 5: Verificación de Edad
+const edades = [22, 19, 25, 17, 30, 21];
+const todosMayores = edades.every(edad => edad >= 18);
+
+
+const existeMenor = edades.some(edad => edad < 18);
+
+
+console.log("¿Todos son mayores de edad?", todosMayores);
+console.log("¿Existe algún menor de edad?", existeMenor);
+document.getElementById("resultado6").innerHTML = "¿Todos son mayores de edad? " + todosMayores + "<br>¿Existe algún menor de edad? " + existeMenor;
+
+
+// EJERCICIO 6: Normalización de Correos Electrónicos
+const correos = [
+    " Juan.Perez@Uni.Edu ",
+    "MARIA.LOPEZ@UNI.EDU",
+    " cArLoS.rUiZ@uni.edu "
+];
+
+
+const correosLimpios = correos.map(correo =>
+    correo.trim().toLowerCase()
+);
+
+
+console.log("Correos originales:", correos);
+console.log("Correos normalizados:", correosLimpios);
+document.getElementById("resultado7").innerHTML = "Correos originales: " + correos + "<br>Correos normalizados: " + correosLimpios;
+
+
+
+// EJERCICIO 7: Filtrado de Productos
+const inventario = [
+  { id: 101, nombre: "Cable HDMI", precio: 25, stock: 12 },
+  { id: 102, nombre: "Monitor 24\"", precio: 180, stock: 5 },
+  { id: 103, nombre: "Mouse Pad", precio: 15, stock: 0 },
+  { id: 104, nombre: "Memoria USB 64GB", precio: 35, stock: 8 }
+];
+
+
+
+const productosDisponibles = inventario.filter(producto =>
+    producto.stock > 0 && producto.precio < 50
+);
+
+
+console.log("Productos disponibles:", productosDisponibles);
+document.getElementById("resultado8").innerHTML = "Productos disponibles: " + JSON.stringify(productosDisponibles);
+
+
+
+
+// EJERCICIO 8: Búsqueda de Productos
+const inventario1 = [
+    { id: 101, nombre: "Cable HDMI", precio: 25, stock: 12 },
+    { id: 102, nombre: "Monitor 24", precio: 180, stock: 5 },
+    { id: 103, nombre: "Mouse Pad", precio: 15, stock: 0 },
+    { id: 104, nombre: "Memoria USB 64GB", precio: 35, stock: 8 }
+];
+
+
+const productoEncontrado = inventario1.find(producto =>
+    producto.id === 104
+);
+
+
+const posicionProducto = inventario.findIndex(producto =>
+    producto.id === 102
+);
+
+
+console.log("Producto encontrado:", productoEncontrado);
+console.log("Posición del producto 102:", posicionProducto);
+document.getElementById("resultado9").innerHTML = "Producto encontrado: " + JSON.stringify(productoEncontrado) + "<br>Posición del producto 102: " + posicionProducto;
+
+
+
+
+// EJERCICIO 9: Carrito de Compras
+const carrito = [
+    { producto: "Teclado Mecánico", precioUnitario: 120, cantidad: 2 },
+    { producto: "Soporte Laptop", precioUnitario: 45, cantidad: 1 },
+    { producto: "Hub USB-C", precioUnitario: 60, cantidad: 3 }
+];
+
+
+const subtotal = carrito.reduce((acumulador, articulo) =>
+    acumulador + (articulo.precioUnitario * articulo.cantidad), 0
+);
+
+
+const iva = subtotal * 0.19;
+
+
+const total = subtotal + iva;
+
+
+console.log("Subtotal:", subtotal);
+console.log("IVA (19%):", iva);
+console.log("Total a pagar:", total);
+document.getElementById("resultado10").innerHTML = "Subtotal: $" + subtotal.toFixed(2) + "<br>IVA (19%): $" + iva.toFixed(2) + "<br>Total a pagar: $" + total.toFixed(2);
+
+// EJERCICIO 10: Encadenamiento de métodos
+
+const empleados = [
+    { nombre: "Valeria", depto: "Desarrollo", activo: true },
+    { nombre: "Jorge", depto: "Soporte", activo: true },
+    { nombre: "Camila", depto: "Desarrollo", activo: false },
+    { nombre: "Andrés", depto: "Desarrollo", activo: true },
+    { nombre: "Beatriz", depto: "Desarrollo", activo: true }
+];
+
+const nombresEmpleados = empleados
+    .filter(empleado => empleado.depto === "Desarrollo" && empleado.activo === true)
+    .map(empleado => empleado.nombre.toUpperCase())
+    .sort();
+
+console.log("Empleados activos de Desarrollo:", nombresEmpleados);
+document.getElementById("resultado11").innerHTML = "Empleados activos de Desarrollo: " + nombresEmpleados.join(", ");   
+
+
+// EJERCICIO 11: Conteo de frecuencia
+
+const votos = [
+    "JavaScript",
+    "Python",
+    "JavaScript",
+    "Java",
+    "Python",
+    "JavaScript",
+    "C#"
+];
+
+const frecuencia = votos.reduce((acumulador, lenguaje) => {
+
+    if (acumulador[lenguaje]) {
+        acumulador[lenguaje]++;
+    } else {
+        acumulador[lenguaje] = 1;
+    }
+
+    return acumulador;
+
+}, {});
+
+console.log("Frecuencia de votos:", frecuencia);
+document.getElementById("resultado12").innerHTML = "Frecuencia de votos: " + JSON.stringify(frecuencia);
+    
+
+
+// EJERCICIO 12: Agrupación de movimientos
+
+const movimientos = [
+    { id: 1, tipo: "ingreso", monto: 1500 },
+    { id: 2, tipo: "egreso", monto: 300 },
+    { id: 3, tipo: "ingreso", monto: 800 },
+    { id: 4, tipo: "egreso", monto: 450 }
+];
+
+const agrupados = movimientos.reduce((acumulador, movimiento) => {
+
+    acumulador[movimiento.tipo].push(movimiento);
+
+    return acumulador;
+
+}, {
+    ingreso: [],
+    egreso: []
+});
+
+console.log("Movimientos agrupados:", agrupados);
+document.getElementById("resultado13").innerHTML = "Movimientos agrupados: " + JSON.stringify(agrupados);
+
+// EJERCICIO 13: Aplanamiento y etiquetas únicas
+
+const articulos = [
+    { titulo: "Intro a JS", tags: ["javascript", "web", "frontend"] },
+    { titulo: "APIs REST", tags: ["backend", "nodejs", "javascript"] },
+    { titulo: "CSS Grid", tags: ["css", "web", "frontend"] }
+];
+
+const todasLasEtiquetas = articulos.flatMap(articulo => articulo.tags);
+
+const etiquetasUnicas = [...new Set(todasLasEtiquetas)];
+
+console.log("Todas las etiquetas:", todasLasEtiquetas);
+console.log("Etiquetas únicas:", etiquetasUnicas);
+document.getElementById("resultado14").innerHTML = "Todas las etiquetas: " + todasLasEtiquetas.join(", ") + "<br>Etiquetas únicas: " + etiquetasUnicas.join(", ");
+
+// EJERCICIO 14: Operaciones sobre matrices
+
+const matriz = [
+    [10, 20, 30],
+    [40, 50, 60],
+    [70, 80, 90]
+];
+
+const sumaTotal = matriz.reduce((acumulador, fila) => {
+
+    return acumulador + fila.reduce((suma, numero) => suma + numero, 0);
+
+}, 0);
+
+
+const diagonal = matriz.map((fila, indice) => fila[indice]);
+
+
+console.log("Suma total de la matriz:", sumaTotal);
+console.log("Diagonal principal:", diagonal);
+document.getElementById("resultado15").innerHTML = "Suma total de la matriz: " + sumaTotal + "<br>Diagonal principal: " + diagonal.join(", ");
+
+// EJERCICIO 15: Ordenamiento multicriterio
+
+const resultados = [
+    { nombre: "Diana", puntaje: 85 },
+    { nombre: "Carlos", puntaje: 92 },
+    { nombre: "Alejandro", puntaje: 85 },
+    { nombre: "Elena", puntaje: 92 },
+    { nombre: "Bruno", puntaje: 78 }
+];
+
+
+const resultadosOrdenados = resultados.slice().sort((a, b) => {
+
+    
+    if (b.puntaje !== a.puntaje) {
+        return b.puntaje - a.puntaje;
+    }
+
+    
+    return a.nombre.localeCompare(b.nombre);
+
+});
+
+console.log("Arreglo original:", resultados);
+console.log("Estudiantes ordenados:", resultadosOrdenados);
+document.getElementById("resultado16").innerHTML = "Estudiantes ordenados: " + JSON.stringify(resultadosOrdenados);
+
+    </script>
+  </body>
+</html>
